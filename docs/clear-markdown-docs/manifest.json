@@ -1,0 +1,18 @@
+{
+  "name": "clear-markdown-docs",
+  "description": "Markdown documentation pack for Clear and Codex implementation.",
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "PLAN.md",
+    "docs/product-thesis.md",
+    "docs/content-model.md",
+    "docs/vertical-slice.md",
+    "docs/architecture.md",
+    "docs/data-contract.md",
+    "docs/component-spec.md",
+    "docs/ingestion-pipeline.md",
+    "docs/codex-workflow.md",
+    "docs/editorial-guidelines.md"
+  ]
+}

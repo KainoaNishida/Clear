@@ -1,7 +1,7 @@
 import { AppShell } from "@/components/AppShell";
 import { EmptyState } from "@/components/EmptyState";
 import { StoryCard } from "@/components/StoryCard";
-import { featuredStory } from "@/lib/placeholder-story";
+import { story } from "@/src/data/louisianaCallais";
 
 export default function Home() {
   return (
@@ -22,7 +22,7 @@ export default function Home() {
           </div>
         </section>
 
-        <StoryCard story={featuredStory} />
+        <StoryCard story={story} />
 
         <EmptyState
           title="More stories will appear here later."
