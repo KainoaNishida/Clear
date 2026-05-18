@@ -18,8 +18,11 @@ export default defineConfig({
   webServer: {
     command: serverCommand,
     env: {
+      CLEAR_INGESTION_DRY_RUN: "true",
+      CRON_SECRET: "test-cron-secret",
       NEXT_PUBLIC_FEEDBACK_URL: feedbackUrl,
-      NEXT_PUBLIC_SITE_URL: baseURL
+      NEXT_PUBLIC_SITE_URL: baseURL,
+      REVIEW_ACCESS_TOKEN: "test-review-token"
     },
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

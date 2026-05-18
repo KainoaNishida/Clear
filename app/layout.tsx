@@ -11,11 +11,11 @@ export const metadata: Metadata = {
     template: "%s | Clear"
   },
   description:
-    "A user-testing prototype for contextual news reading and progressive story comprehension.",
+    "A user-testing prototype for contextual news reading, civic/legal ingestion, and progressive story comprehension.",
   openGraph: {
     title: "Clear | User-Testing Prototype",
     description:
-      "A user-testing prototype for contextual news reading and progressive story comprehension.",
+      "A user-testing prototype for contextual news reading, civic/legal ingestion, and progressive story comprehension.",
     siteName: "Clear",
     type: "website"
   },

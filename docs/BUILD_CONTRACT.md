@@ -1,6 +1,8 @@
 # Build Contract
 
-Clear is a contextual news-reading prototype. Its first vertical slice is
+Clear is a contextual news-reading prototype. Its v2 foundation is a
+civic/legal ingestion and review system that prepares Article Companion drafts
+for human approval before publication. Its seeded vertical slice is
 `Louisiana v. Callais`, updated around the Supreme Court's April 29, 2026
 decision and reviewed for the prototype on May 18, 2026.
 
@@ -9,35 +11,38 @@ the product boundary for the prototype unless the user explicitly changes it.
 
 ## Prototype Scope
 
-Build Clear as a hard-coded, user-testable prototype. It should feel complete
-enough to click through the first story flow, but it does not need production
-infrastructure or dynamic content systems.
+Build Clear as a user-testable prototype with a conservative ingestion
+foundation. It should feel complete enough to click through the first story
+flow and inspect the review queue, but ingestion output must remain draft-only
+until a human approves it.
 
 The prototype must not include:
 
-- Authentication or user accounts
-- A database or persistence layer
-- Live news ingestion
-- AI-generated content
+- Public authentication or user accounts
+- Unreviewed AI-generated public content
 - Social features, comments, or sharing
 - Ideology labels
 - Source reliability scoring
 - Automatic glossary detection
+
+AI may assist internal draft creation, but unreviewed AI output must not appear
+on public story pages.
 
 ## Core Flow
 
 Implement the first vertical slice around this path:
 
 1. Home story card
-2. Premium article header
-3. Before-the-article context brief
-4. Decision brief
-5. Main article narrative
-6. Quiet companion notes
-7. Timeline
-8. Structured disagreement
-9. Source ledger
-10. Lightweight synthesis
+2. Public "How Clear works" onboarding
+3. Premium article header
+4. Before-the-article context brief
+5. Decision brief
+6. Main article narrative
+7. Quiet companion notes
+8. Timeline
+9. Structured disagreement
+10. Source ledger
+11. Lightweight synthesis
 
 The flow should support progressive depth: users can understand the story at a
 high level before choosing to go deeper, without the page feeling like a lesson
@@ -56,6 +61,8 @@ plan or quiz.
 ## Implementation Guidance
 
 - Prefer hard-coded story data and copy for the `Louisiana v. Callais` slice.
+- Prefer database-backed `ArticleCompanionDocument` records for new stories,
+  with a seed fallback when `DATABASE_URL` is not configured.
 - Make the prototype navigable and testable without setup beyond running the app.
 - Design for comprehension first: concise sections, clear hierarchy, and obvious
   continuation points.
@@ -69,3 +76,5 @@ plan or quiz.
   reasoning, and stakes.
 - End with a lightweight synthesis that helps users organize what they learned
   without requiring a quiz, reflection journal, or opinion selection.
+- Ingestion should collect sources, build structured drafts, and route them to
+  review. Publishing must be explicit and human-approved.
