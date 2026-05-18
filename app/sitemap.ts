@@ -1,22 +1,24 @@
 import type { MetadataRoute } from "next";
 
-import { featuredStory } from "@/lib/story";
+import { listPublishedStories } from "@/lib/db/repository";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const stories = await listPublishedStories();
+
   return [
     {
       url: siteUrl,
-      lastModified: new Date(featuredStory.lastReviewedAt),
-      changeFrequency: "weekly",
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
       priority: 1
     },
-    {
-      url: `${siteUrl}${featuredStory.href}`,
-      lastModified: new Date(featuredStory.lastReviewedAt),
-      changeFrequency: "weekly",
+    ...stories.map((story) => ({
+      url: `${siteUrl}/story/${story.metadata.slug}`,
+      lastModified: new Date(story.metadata.lastReviewedAt),
+      changeFrequency: "weekly" as const,
       priority: 0.9
-    }
+    }))
   ];
 }

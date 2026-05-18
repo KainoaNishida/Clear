@@ -1,16 +1,16 @@
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { Tag } from "@/components/Tag";
-import type { Story } from "@/lib/story";
+import type { ArticleCompanionDocument } from "@/lib/article-document";
 
 type StoryCardProps = {
-  story: Story;
+  story: ArticleCompanionDocument;
 };
 
 export function StoryCard({ story }: StoryCardProps) {
   return (
     <section className="rounded-lg border border-line bg-paper-soft p-5 shadow-soft sm:p-7">
       <div className="flex flex-wrap gap-2">
-        {story.tags.map((tag) => (
+        {story.metadata.tags.map((tag) => (
           <Tag key={tag}>{tag}</Tag>
         ))}
       </div>
@@ -19,14 +19,16 @@ export function StoryCard({ story }: StoryCardProps) {
           Featured story
         </p>
         <h2 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">
-          {story.title}
+          {story.metadata.title}
         </h2>
         <p className="text-sm font-medium text-moss">
-          {story.status} · Reviewed {story.lastReviewedAt}
+          {story.metadata.status} · Reviewed {story.metadata.lastReviewedAt}
         </p>
-        <p className="text-base leading-7 text-ink/70">{story.summary}</p>
+        <p className="text-base leading-7 text-ink/70">
+          {story.readerFrame.summary}
+        </p>
         <div className="grid gap-3 border-y border-line py-4 sm:grid-cols-3">
-          {story.contextBrief.map((item) => (
+          {story.readerFrame.contextBrief.map((item) => (
             <div key={item.label}>
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-clay">
                 {item.label}
@@ -39,7 +41,9 @@ export function StoryCard({ story }: StoryCardProps) {
         </div>
       </div>
       <div className="mt-6">
-        <PrimaryButton href={story.href}>Read the companion</PrimaryButton>
+        <PrimaryButton href={`/story/${story.metadata.slug}`}>
+          Read the companion
+        </PrimaryButton>
       </div>
     </section>
   );
