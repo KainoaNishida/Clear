@@ -1,5 +1,5 @@
 import { Tag } from "@/components/Tag";
-import type { Story } from "@/lib/placeholder-story";
+import type { Story } from "@/lib/story";
 
 type StoryIntroProps = {
   story: Story;
@@ -15,12 +15,15 @@ export function StoryIntro({ story }: StoryIntroProps) {
       </div>
       <div className="mt-6 space-y-4">
         <p className="text-sm font-semibold uppercase tracking-[0.14em] text-clay">
-          Story intro
+          Article companion
         </p>
         <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">
           {story.title}
         </h1>
-        <p className="max-w-3xl text-lg leading-8 text-ink/72">
+        <p className="text-sm font-medium text-moss">
+          {story.status} · Reviewed {story.lastReviewedAt}
+        </p>
+        <p className="max-w-3xl text-lg leading-8 text-ink/70">
           {story.summary}
         </p>
       </div>

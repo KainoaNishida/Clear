@@ -13,7 +13,7 @@ export function AppShell({ children }: AppShellProps) {
             Clear
           </Link>
           <p className="hidden text-sm text-ink/60 sm:block">
-            Contextual news reading prototype
+            Context before opinion
           </p>
         </div>
       </header>

@@ -1,7 +1,7 @@
 import { AppShell } from "@/components/AppShell";
 import { EmptyState } from "@/components/EmptyState";
 import { StoryCard } from "@/components/StoryCard";
-import { featuredStory } from "@/lib/placeholder-story";
+import { featuredStory } from "@/lib/story";
 
 export default function Home() {
   return (
@@ -9,7 +9,7 @@ export default function Home() {
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-8 sm:px-8 sm:py-12">
         <section className="space-y-3">
           <p className="text-sm font-medium uppercase tracking-[0.16em] text-moss">
-            Today in context
+            User-testing prototype
           </p>
           <div className="space-y-4">
             <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">
